@@ -12,3 +12,7 @@ override.tf.json
 *_override.tf.json
 **/bin/
 **/obj/
+
+# Local development secrets
+appsettings.Local.json
+appsettings.*.local.json
