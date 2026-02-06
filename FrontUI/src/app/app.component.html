@@ -1,0 +1,18 @@
+<div *ngIf="!loading && isAuthenticated && !authorizeService.failedToLoadConfig">
+  <app-header (menuToggled)="toggle()"></app-header>
+
+  <mat-drawer-container>
+    <mat-drawer mode="side" [opened]="opened">
+      <app-navigation-menu [menu]="menu"></app-navigation-menu>
+    </mat-drawer>
+
+    <mat-drawer-content [class.margin-left]="opened">
+      <app-loading [detectRouteTransitions]="true"></app-loading>
+      <router-outlet></router-outlet>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</div>
+
+<div *ngIf="(!loading && !isAuthenticated)|| authorizeService.failedToLoadConfig">
+  <router-outlet></router-outlet>
+</div>

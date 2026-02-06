@@ -1,0 +1,89 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <RootNamespace>ERP.Application</RootNamespace>
+        <AssemblyName>ERP.Application</AssemblyName>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>12</LangVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Remove="Clients\EventHandlers\ClientsEventHandlersResource.resx" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Include="Common\EventHandlerResource\EventHandlersResource.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>EventHandlersResource.Designer.cs</LastGenOutput>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="11.0.0" />
+        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="10.3.4" />
+        <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="9.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Domain\Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Common\EventHandlerResource\EventHandlersResource.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>EventHandlersResource.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Common\PatternGenerator\PatternGeneratorResource\PatternGeneratorResource.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>PatternGeneratorResource.resx</DependentUpon>
+      </Compile>
+      <Compile Update="MessageTemplate\Resource\MessageTemplateResourceUI.Designer.cs">
+        <DependentUpon>MessageTemplateResourceUI.resx</DependentUpon>
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+      </Compile>
+      <Compile Update="InvoiceIdPattern\Resource\InvoiceIdPatternResourceUI.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>InvoiceIdPatternResourceUI.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Missions\Resource\MissionsResourceUI.Designer.cs">
+        <Generator>ResXFileCodeGeneratorEx</Generator>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Common\PatternGenerator\PatternGeneratorResource\PatternGeneratorResource.fr-FR.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Common\PatternGenerator\PatternGeneratorResource\PatternGeneratorResource.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>PatternGeneratorResource.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="MessageTemplate\Resource\MessageTemplateResourceUI.fr-FR.resx">
+        <SubType>Designer</SubType>
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="MessageTemplate\Resource\MessageTemplateResourceUI.resx">
+        <LastGenOutput>MessageTemplateResourceUI.Designer.cs</LastGenOutput>
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="InvoiceIdPattern\Resource\InvoiceIdPatternResourceUI.fr-FR.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="InvoiceIdPattern\Resource\InvoiceIdPatternResourceUI.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>InvoiceIdPatternResourceUI.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Estimate\Resource\" />
+    </ItemGroup>
+
+</Project>

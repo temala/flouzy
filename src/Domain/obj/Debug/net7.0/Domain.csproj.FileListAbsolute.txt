@@ -1,0 +1,13 @@
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/bin/Debug/net7.0/ERP.Domain.deps.json
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/bin/Debug/net7.0/ERP.Domain.dll
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/bin/Debug/net7.0/ERP.Domain.pdb
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/Domain.csproj.AssemblyReference.cache
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/Domain.AssemblyInfoInputs.cache
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/Domain.AssemblyInfo.cs
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/Domain.csproj.CoreCompileInputs.cache
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/ERP.Domain.dll
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/refint/ERP.Domain.dll
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/ERP.Domain.pdb
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/ref/ERP.Domain.dll
+/Users/ridhatemala/SourceCode/FREE-CRA-Management/src/Domain/obj/Debug/net7.0/Domain.sourcelink.json

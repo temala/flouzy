@@ -1,0 +1,25 @@
+jobs:
+  - job: DeployApps
+    displayName: "Deploy Back-End to Azure Web App"
+    pool:
+      vmImage: 'ubuntu-latest'
+
+    steps:
+      # Step 3: Download the back-end artifact
+      - task: DownloadPipelineArtifact@2
+        displayName: 'Download back-end artifact'
+        inputs:
+          artifact: 'back-end-drop'
+          path: '$(Pipeline.Workspace)/back-end-drop'  # Local path where the back-end artifact will be downloaded
+      
+      # Step 4: Deploy the back-end to Azure Web App
+      - task: AzureWebApp@1
+        displayName: 'Deploy Backend to Azure Web App'
+        inputs:
+          azureSubscription: 'floozy_azure_account'  # Your Azure service connection
+          resourceGroupName: 'floozy-rg'
+          appName: 'floozy-back-web-app'
+          package: '$(Pipeline.Workspace)/back-end-drop/*.zip'  # Path to the downloaded back-end artifact
+          runtimeStack: 'DOTNETCORE|8.0'
+          appSettings: '-WEBSITE_RUN_FROM_PACKAGE 0'
+          deploymentMethod: 'zipDeploy'    

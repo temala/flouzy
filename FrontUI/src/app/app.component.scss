@@ -1,0 +1,52 @@
+::ng-deep {
+  @media only screen and (min-width: 1024px) {
+    .small-screen-only {
+      display: none;
+    }
+    .large-screen-only {
+      display: block;
+    }
+  }
+
+  @media only screen and (max-width: 1023px) {
+    .small-screen-only {
+      display: block;
+    }
+    .large-screen-only {
+      display: none;
+    }
+  }
+  .deferred-select-placeholder-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .deferred-select-placeholder-container > span {
+    flex: 1;
+  }
+
+  .mat-mdc-chip.draft.mdc-evolution-chip {
+    background-color: #bdbdbd;
+    color: #424242;
+  }
+
+  .mat-mdc-chip.created.mdc-evolution-chip {
+    background-color: #42a5f5;
+    color: #ffffff;
+  }
+
+  .mat-mdc-chip.sent.mdc-evolution-chip {
+    background-color: #66bb6a;
+    color: #ffffff;
+  }
+
+  .mat-mdc-chip.late.mdc-evolution-chip {
+    background-color: #ef5350;
+    color: #ffffff;
+  }
+
+  .mat-mdc-chip.paid.mdc-evolution-chip {
+    background-color: #388e3c;
+    color: #ffffff;
+  }
+}

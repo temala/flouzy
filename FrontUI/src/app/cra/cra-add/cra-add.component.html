@@ -1,0 +1,28 @@
+<mat-toolbar color="primary">
+        <span i18n>New CRA</span>
+</mat-toolbar>
+
+<form [formGroup]="addCraForm" (ngSubmit)="AddCra(addCraForm)" fxLayout="column">
+        <div class="small-padding">
+                <div class="input-row">
+                        <app-custom-dropdown [items]="missions" formControlName="mission"
+                                [placeholder]="missionPlaceholder">
+                        </app-custom-dropdown>
+
+                </div>
+                <div class="input-row">
+                        <h3 class="small-padding" i18n>Please select the activity period</h3>
+                        <mat-radio-group class="vertical-radio-group" matInput formControlName="period"
+                                appearance="standard">
+                                <mat-radio-button class="vertical-radio-button" *ngFor="let period of periods"
+                                        [value]="period">
+                                        {{period | periodName}}
+                                </mat-radio-button>
+                        </mat-radio-group>
+                </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="action-padding">
+                <button mat-flat-button color="primary" type="submit" i18n>Save</button>
+        </div>
+</form>

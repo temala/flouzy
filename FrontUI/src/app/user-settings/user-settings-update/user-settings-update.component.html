@@ -1,0 +1,28 @@
+<div class="form-title">
+  <h2 i18n>User Settings</h2>
+</div>
+
+<form [formGroup]="userSettingsForm" (ngSubmit)="onSubmit()" fxLayout="column">
+  <div class="small-padding">
+      <div class="input-row">
+      <app-custom-dropdown [items]="languages" formControlName="preferredLanguage" [placeholder]="languageplaceholder">
+      </app-custom-dropdown>
+      </div>
+      <div class="input-row">
+        <mat-form-field appearance="fill">
+            <mat-label i18n>Currency</mat-label>
+            <mat-select [(value)]="selectedCurrency" (selectionChange)="onCurrencyChange($event.value)">
+              <mat-option *ngFor="let currency of currencies" [value]="currency">
+                {{ currency.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+      </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="action-padding">
+      <button mat-flat-button color="primary" type="submit" [disabled]="userSettingsForm.invalid" i18n>Save Settings</button>
+  </div>
+</form>

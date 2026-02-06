@@ -1,0 +1,209 @@
+<mat-card appearance="outlined" class="m-20 full-height">
+  <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center">
+    <h3 *ngIf="estimateInfo != undefined">
+      {{selectedEstimate.id}} / <b>{{estimateInfo.client.name}}</b>
+    </h3>
+    <span class="spacer"></span>
+    <div *ngIf="estimateInfo" fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="10">
+      <button *ngIf="!estimateInfo.publishDate" (click)="onEdit()" mat-flat-button color="primary" class="action">
+        <mat-icon class="mr-2">edit</mat-icon>
+        <span i18n>Edit</span>
+      </button>
+      <mat-menu #contextMenu="matMenu">
+        <button mat-menu-item (click)="onCopy()">
+          <mat-icon class="mr-2">content_copy</mat-icon>
+          <span i18n>Create copy</span>
+        </button>
+        <button mat-menu-item (click)="onDelete()">
+          <mat-icon class="mr-2">delete</mat-icon>
+          <span i18n>Delete</span>
+        </button>
+      </mat-menu>
+
+      <button mat-flat-button [matMenuTriggerFor]="contextMenu" color="primary" class="action">
+        <mat-icon class="mr-2">more_vert</mat-icon>
+        <span i18n>More Actions</span>
+      </button>
+
+      <mat-menu #optionsMenu="matMenu">
+        <button mat-menu-item (click)="onExportPdf()" class="action">
+          <mat-icon class="mr-2">download</mat-icon>
+          <span i18n>Export Pdf</span>
+        </button>
+        <button mat-menu-item (click)="SendEstimateToClientEmail()">
+          <ng-container *ngIf="!isSending">
+            <mat-icon class="mr-2">send</mat-icon>
+            <span i18n>Send</span>
+          </ng-container>
+          <ng-container *ngIf="isSending">
+            <mat-spinner diameter="20"></mat-spinner>
+            <span i18n>Sending...</span>
+          </ng-container>
+        </button>
+        <button mat-menu-item (click)="tranformIntoInvoice()">
+          <mat-icon class="mr-2">receipt</mat-icon>
+          <span i18n>Generate Invoice</span>
+        </button>
+      </mat-menu>
+
+      <button mat-flat-button [matMenuTriggerFor]="optionsMenu" color="primary" class="action">
+        <mat-icon class="mr-2">more_vert</mat-icon>
+        <span i18n>Options</span>
+      </button>
+    </div>
+  </mat-toolbar>
+  <div *ngIf="pdfSrc" class="m-20">
+    <button (click)="onClosePdf()" mat-icon-button class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+    <iframe [src]="pdfSrc" width="100%" height="500px"></iframe>
+  </div>
+  <div *ngIf="!pdfSrc" class="m-20">
+    <mat-tab-group animationDuration="0ms" *ngIf="estimateInfo!=undefined">
+      <mat-tab label="Estimate details">
+        <div class="m-20">
+          <div class="small-padding">
+            <div fxLayout="column" fxLayoutAlign="space-between" fxLayoutGap="20" class="mt-20"
+              *ngIf="estimateInfo!=undefined">
+
+              <div fxLayout="row" *ngIf="estimateInfo.publishDate" fxLayoutAlign="space-between center">
+                <mat-label fxFlex="50" i18n>Publish date</mat-label>
+                <mat-label fxFlex="50" i18n>{{estimateInfo.publishDate | date }}</mat-label>
+              </div>
+
+              <div fxLayout="row" *ngIf="estimateInfo.message!=undefined">
+                <mat-label fxFlex="50" i18n>Message</mat-label>
+                <mat-label fxFlex="50" i18n>{{estimateInfo.message}}</mat-label>
+              </div>
+            </div>
+            <mat-table class="invoice-content" [dataSource]="estimateInfo.invoiceLines">
+
+              <!-- Description Column -->
+              <ng-container matColumnDef="description">
+                <mat-header-cell *matHeaderCellDef class="flex-2 bold right-align" i18n>Description</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine"
+                  class="flex-2 bold right-align">{{invoiceLine.product.name}}</mat-cell>
+              </ng-container>
+
+              <!-- Date Column -->
+              <ng-container matColumnDef="date">
+                <mat-header-cell *matHeaderCellDef class="flex-2 bold" i18n>Date</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine" class="flex-2">{{invoiceLine.date | date}}</mat-cell>
+              </ng-container>
+
+              <!-- Qte Column -->
+              <ng-container matColumnDef="qte">
+                <mat-header-cell *matHeaderCellDef class="flex-1 bold" i18n>Qte</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine">{{invoiceLine.quantity}}</mat-cell>
+              </ng-container>
+
+              <!-- Unit Column -->
+              <ng-container matColumnDef="unit">
+                <mat-header-cell *matHeaderCellDef class="flex-1 bold" i18n>Unit</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine">{{invoiceLine.unit}}</mat-cell>
+              </ng-container>
+
+              <!-- Price H.T Column -->
+              <ng-container matColumnDef="priceHT">
+                <mat-header-cell *matHeaderCellDef class="flex-1 bold" i18n>Price H.T</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine">{{invoiceLine.product.priceHT | currency}}</mat-cell>
+              </ng-container>
+
+              <!-- TVA % Column -->
+              <ng-container matColumnDef="tva">
+                <mat-header-cell *matHeaderCellDef class="flex-1 bold" i18n>TVA %</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine">{{invoiceLine.product.tva | currency }}</mat-cell>
+              </ng-container>
+
+              <!-- Price T.T.C Column -->
+              <ng-container matColumnDef="priceTTC">
+                <mat-header-cell *matHeaderCellDef class="flex-1 bold" i18n>Price T.T.C</mat-header-cell>
+                <mat-cell *matCellDef="let invoiceLine">{{invoiceLine.TTC | currency}}</mat-cell>
+              </ng-container>
+
+              <!-- Header & Row Definitions -->
+              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+            </mat-table>
+
+            <div class="invoice-total">
+              <div fxLayout="column" fxLayoutAlign="space-between" fxLayoutGap="20" class="m-20">
+                <div fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="10">
+                  <div fxFlex="60"></div>
+                  <div fxFlex="40">
+                    <table style="width: 100%;">
+                      <tr>
+                        <td>
+                          <h3>Total HT:</h3>
+                        </td>
+                        <td>
+                          <h4>{{ totalHT | currency}}</h4>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <h3>VAT rate:</h3>
+                        </td>
+                        <td>
+                          <h4>{{ tva | currency }}</h4>
+                        </td>
+                      </tr>
+                      <tr class="bordered-row">
+                        <td colspan="2">
+                        </td>
+                      </tr>
+                      <tr class="sum">
+                        <td class="sum">
+                          <h2>Total to pay:</h2>
+                        </td>
+                        <td class="sum">
+                          <h2>{{ total | currency}}</h2>
+                        </td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab i18n-label label="Client informations">
+        <div fxLayout="column" fxLayoutAlign="space-between" fxLayoutGap="20" class="mt-20">
+          <div fxLayout="row" *ngIf="estimateInfo.client.telephone" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>N° Tel</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.telephone}}</mat-label>
+          </div>
+          <div fxLayout="row" *ngIf="estimateInfo.client.contactName" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>Contact Name</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.contactName}}</mat-label>
+          </div>
+          <div fxLayout="row" *ngIf="estimateInfo.client.email" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>E-Mail</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.email}}</mat-label>
+          </div>
+        </div>
+        <div fxLayout="column" fxLayoutAlign="space-between" fxLayoutGap="20" class="mt-20">
+          <div fxLayout="row" *ngIf="estimateInfo.client.companyName" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>Company name</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.companyName}}</mat-label>
+          </div>
+          <div fxLayout="row" *ngIf="estimateInfo.client.siret" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>N° Siret</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.siret}}</mat-label>
+          </div>
+          <div fxLayout="row" *ngIf="estimateInfo.client.tva" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>N° TVA</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.tva}}</mat-label>
+          </div>
+          <div fxLayout="row" *ngIf="estimateInfo.client.title" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" i18n>Contact Title</mat-label>
+            <mat-label fxFlex="50" i18n>{{estimateInfo.client.title}}</mat-label>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+</mat-card>

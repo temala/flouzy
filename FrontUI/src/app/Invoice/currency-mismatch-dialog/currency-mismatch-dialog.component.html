@@ -1,0 +1,28 @@
+<mat-toolbar color="accent">
+    <span i18n>Currency Mismatch</span>
+  </mat-toolbar>
+  <div class="small-padding">
+    <h3 i18n>The selected invoice currency does not match your current application currency.</h3>
+    <h4 i18n>Please choose one of the following options:</h4>
+  </div>
+  <mat-divider></mat-divider>
+  <div class="small-padding">
+    <p i18n>
+      <strong>Change Currency:</strong> Adapt the application's currency to match the invoice currency and proceed with all products.
+    </p>
+    <p i18n>
+      <strong>Continue with Current Currency:</strong> Keep the current application currency and proceed without including products that have a different currency.
+    </p>
+  </div>
+  <mat-divider></mat-divider>
+  <div class="action-padding currency-mismatch-actions">
+    <button mat-button class="change-currency-button" (click)="onChangeCurrency()">
+      <mat-icon class="button-icon">change_circle</mat-icon>
+      <span i18n>Change Currency</span>
+    </button>
+    <button mat-button class="continue-button" (click)="onContinue()" cdkFocusInitial>
+      <mat-icon class="button-icon">check_circle</mat-icon>
+      <span i18n>Continue with Current Currency</span>
+    </button>
+  </div>
+  

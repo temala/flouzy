@@ -1,0 +1,37 @@
+.small-padding {
+    padding: 15px 20px;
+    color: #333; 
+  }
+  
+  .action-padding {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .currency-mismatch-title {
+    font-size: 1.5em;
+  }
+  
+  .currency-mismatch-content {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+  
+  .change-currency-button,
+  .continue-button {
+    flex: 1;
+    margin-right: 10px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  
+  .change-currency-button:last-child,
+  .continue-button:last-child {
+    margin-right: 0;
+  }
+  
+  .button-icon{
+    width: 30px;
+    margin-right: 10px;
+  }

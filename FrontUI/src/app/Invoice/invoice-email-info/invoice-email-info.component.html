@@ -1,0 +1,54 @@
+<mat-dialog-content>
+  <h2 mat-dialog-title i18n>Email informations</h2>
+
+  <form [formGroup]="form">
+    <div>
+      <mat-form-field appearance="outline">
+        <mat-label i18n>Recipients</mat-label>
+        <mat-chip-grid #chipGrid formControlName="emails">
+          <mat-chip-row *ngFor="let email of emails.controls" [removable]="true" (removed)="removeEmail(email.value)">
+            {{ email.value }}
+            <button matChipRemove>
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+          <input formControlName="clientEmail" [matChipInputFor]="chipGrid" placeholder="Enter email"
+            (matChipInputTokenEnd)="addEmail($event)">
+        </mat-chip-grid>
+      </mat-form-field>
+      <mat-error *ngIf="form.get('emails')!.hasError('required')" i18n>Client email is required</mat-error>
+      <mat-error *ngIf="form.get('clientEmail')!.hasError('email')" i18n>Invalid email format</mat-error>
+    </div>
+
+    <div>
+      <mat-form-field>
+        <mat-label i18n>Select Message Template</mat-label>
+        <mat-select [(value)]="selectedTemplate" (selectionChange)="onTemplateSelect($event.value)">
+          <ng-container *ngFor="let template of messageTemplates; let i = index">
+            <mat-option [value]="template" class="template-option">
+              <span [innerHTML]="template.label"></span>
+            </mat-option>
+            <mat-divider></mat-divider>
+          </ng-container>
+          <mat-option (click)="openAddTemplateDialog()">
+            <strong i18n>Add New Template</strong>
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div>
+        <h3 i18n>Customize your message below:</h3>
+        <div class="editor">
+          <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+          </ngx-editor-menu>
+          <ngx-editor [editor]="editor" formControlName="editorContent">
+          </ngx-editor>
+        </div>
+      </div>
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-button mat-dialog-close i18n>Cancel</button>
+      <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="sendReminder()" i18n>Send</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

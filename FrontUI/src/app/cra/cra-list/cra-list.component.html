@@ -1,0 +1,78 @@
+<div fxLayout="row" fxLayout.xs="column" fxFlexFill>
+        <div [ngClass]="{'large-screen-only': selectedCra}" fxFlex="100">
+          <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center">
+            <span i18n>CRA list</span>
+            <div fxLayout="row" fxLayoutAlign="space-between center">
+              <app-search (searching)="find($event)"></app-search>
+              <button (click)="openDialog()" mat-flat-button color="primary" class="action">
+                <mat-icon class="mr-2">add</mat-icon>
+                <span i18n>New CRA</span>
+              </button>
+            </div>
+          </mat-toolbar>
+          <div>
+            <table mat-table [dataSource]="craList" matSort matTableExporter >
+              <!-- Position Column -->
+              <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header i18n> No.</th>
+                <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+              </ng-container>
+
+              <!-- Name Column -->
+              <ng-container matColumnDef="month">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header i18n> Period</th>
+                <td mat-cell *matCellDef="let element"> {{element.month}} </td>
+              </ng-container>
+
+               <!-- Name Column -->
+               <ng-container matColumnDef="mission">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header i18n> Mission</th>
+                <td mat-cell *matCellDef="let element"> {{element.mission.name}} </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="days">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header i18n> Days number</th>
+                <td mat-cell *matCellDef="let element"> {{element.days | craDaysCount }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>
+
+                  <div>
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                      <mat-icon class="feature-icon mr-3">
+                        menu
+                      </mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu">
+
+                    </mat-menu>
+                  </div>
+                </th>
+                <td mat-cell *matCellDef="let element"></td>
+
+              </ng-container>
+
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row (click)="onCraSelected(row)"
+                  [ngClass]="{'highlight': selectedCra && selectedCra.id == row.id}"
+                  *matRowDef="let row; columns: displayedColumns;">
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div *ngIf="selectedCra" fxFlex="100" class="bg-darker">
+          <div class="small-screen-only">
+            <button mat-button (click)="unselectCra()">
+              <mat-icon>arrow_back</mat-icon>
+            </button>
+          </div>
+          <app-cra-details [selectedCra]="selectedCra"></app-cra-details>
+        </div>
+        <div *ngIf="!selectedCra" fxFlex="100" [ngClass]="['bg-darker','large-screen-only']">
+          <app-cra-details-empty></app-cra-details-empty>
+        </div>
+      </div>

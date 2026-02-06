@@ -1,0 +1,104 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <RootNamespace>ERP.Infrastructure</RootNamespace>
+        <AssemblyName>ERP.Infrastructure</AssemblyName>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>12</LangVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Azure.Storage.Blobs" Version="12.21.2" />
+        <PackageReference Include="CsvHelper" Version="15.0.10" />
+        <PackageReference Include="iTextSharp" Version="5.5.13.3" />
+        <PackageReference Include="Microsoft.AspNetCore.ApiAuthorization.IdentityServer" Version="7.0.2" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="7.0.2" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.2" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="4.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="7.0.2" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.2" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="7.0.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Application\Application.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="FileGenerator\PdfExtensionsResourse.fr-FR.Designer.cs">
+        <DependentUpon>PdfExtensionsResourse.fr-FR.resx</DependentUpon>
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+      </Compile>
+      <Compile Update="FileGenerator\PdfExtensionsResourse.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>PdfExtensionsResourse.resx</DependentUpon>
+      </Compile>
+      <Compile Update="FileGenerator\InvoiceResourse.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>InvoiceResourse.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Services\ServicesResources.fr-FR.Designer.cs">
+        <DependentUpon>ServicesResources.fr-FR.resx</DependentUpon>
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+      </Compile>
+      <Compile Update="Services\ServicesResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ServicesResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Persistence\ApplicationDbContextInitialiserResource.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ApplicationDbContextInitialiserResource.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="FileGenerator\PdfExtensionsResourse.fr-FR.resx">
+        <LastGenOutput>PdfExtensionsResourse.fr-FR.Designer.cs</LastGenOutput>
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="FileGenerator\PdfExtensionsResourse.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>PdfExtensionsResourse.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="FileGenerator\InvoiceResourse.fr-FR.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="FileGenerator\InvoiceResourse.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>InvoiceResourse.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Services\ServicesResources.fr-FR.resx">
+        <LastGenOutput>ServicesResources.fr-FR.Designer.cs</LastGenOutput>
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Services\ServicesResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ServicesResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Persistence\ApplicationDbContextInitialiserResource.fr-FR.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Persistence\ApplicationDbContextInitialiserResource.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ApplicationDbContextInitialiserResource.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="FileGenerator\Fonts\OpenSans-Regular.ttf" />
+      <None Remove="FileGenerator\Fonts\OpenSans-Bold.ttf" />
+    </ItemGroup>
+
+</Project>

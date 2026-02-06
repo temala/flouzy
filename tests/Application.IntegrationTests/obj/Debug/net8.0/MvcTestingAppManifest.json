@@ -1,0 +1,6 @@
+{
+  "ERP.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/ridhatemala\/SourceCode\/FREE-CRA-Management\/src\/Application",
+  "ERP.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/ridhatemala\/SourceCode\/FREE-CRA-Management\/src\/Domain",
+  "ERP.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/ridhatemala\/SourceCode\/FREE-CRA-Management\/src\/Infrastructure",
+  "WebUI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/ridhatemala\/SourceCode\/FREE-CRA-Management\/src\/WebUI"
+}

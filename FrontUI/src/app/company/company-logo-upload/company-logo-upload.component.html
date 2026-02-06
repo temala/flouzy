@@ -1,0 +1,13 @@
+<div class="upload-logo-card">
+  <div class="logo-preview" *ngIf="selectedFileUrl || defaultLogoUrl">
+    <img [src]="selectedFileUrl || defaultLogoUrl" alt="Logo Preview" />
+  </div>
+  <input type="file"  accept="image/*" (change)="onFileSelected($event)" />
+  <div class="button">
+    <button mat-raised-button color="primary" (click)="onUpload()" [disabled]="loading">
+      <mat-icon>cloud_upload</mat-icon>
+      <span *ngIf="!loading">Upload</span>
+      <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+    </button>
+  </div>
+</div>

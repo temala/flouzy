@@ -1,0 +1,64 @@
+.small-padding {
+        padding: 15px 0px 0px 15px;
+}
+
+.action-padding {
+        padding: 15px;
+}
+
+.mat-mdc-form-field {
+        padding-left: 35px;
+}
+
+.label {
+        padding-left: 35px;
+        height: 78px;
+}
+.mat-mdc-input-element {
+        width: 70%;
+        vertical-align: unset;
+}
+
+.bold {
+        font-weight: bold;
+}
+
+.m-20
+{
+        margin-bottom: 20px;
+}
+
+.sum
+{
+        border-top: 1px solid rgba(0,0,0,.12);
+}
+
+.custom-input-row {
+  display: flex;
+  margin-left: 35px;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.custom-info-container {
+  flex: 1;
+}
+
+.custom-label {
+  font-size: 16px;
+  color: #333;
+  height: 63px;
+}
+
+.custom-label-text {
+  font-weight: 500;
+  margin: 0;
+}
+
+.custom-pattern-value {
+  font-size: 16px;
+  color: #555;
+  margin: 5px 0 0;
+  word-break: break-word;
+  white-space: pre-wrap;
+}

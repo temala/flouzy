@@ -1,0 +1,22 @@
+<div class="pattern-builder-container">
+
+  <mat-form-field>
+    <mat-label i18n>Pattern Label</mat-label>
+    <input matInput [(ngModel)]="patternLabel">
+  </mat-form-field>
+  <div cdkDropList [cdkDropListData]="tokens" [cdkDropListConnectedTo]="['patternList']" class="token-container">
+    <div *ngFor="let token of tokens" cdkDrag [cdkDragData]="token.key" class="token-item">
+      {{ token.displayName }}
+    </div>
+  </div>
+
+  <div class="pattern-builder">
+    <h2 i18n>Your Pattern</h2>
+
+    <div id="patternList" cdkDropList (cdkDropListDropped)="onPatternDrop($event)" class="pattern-input-container">
+      <input type="text" [(ngModel)]="patternInputValue" placeholder="Drop tokens here"
+        i18n-placeholder="@@DropTokensHere" class="pattern-input" />
+    </div>
+    <button class="save-button" (click)="savePattern()" i18n>Save Pattern</button>
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+  </div>

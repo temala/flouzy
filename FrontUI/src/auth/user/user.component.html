@@ -1,0 +1,11 @@
+<div *ngIf="isAuthenticated">
+  <span class="welcome-text" [routerLink]='["/authentication/profile"]' i18n>{{ userName }}</span>
+  <button mat-icon-button [matMenuTriggerFor]="menu">
+    <mat-icon>person_pin</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu">
+    <a mat-menu-item [routerLink]='["/authentication/logout"]'>
+      <span i18n>Logout</span>
+    </a>
+  </mat-menu>
+</div>

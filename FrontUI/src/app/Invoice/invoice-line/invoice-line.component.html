@@ -1,0 +1,47 @@
+<div class="mat-card-container">
+        <div fxLayout="row" fxLayoutAlign="space-around" fxLayoutGap="10">
+                <div fxFlex="30" class="me-2">
+                        <mat-select matInput [compareWith]="compareProducts" *ngIf="products.length > 0"
+                                [(ngModel)]="invoiceLine.product" (selectionChange)="productSelectionChange($event)">
+                                <mat-option *ngFor="let selectedProduct of products"
+                                        [value]="selectedProduct">{{selectedProduct.name}}</mat-option>
+                                <mat-option *ngIf="products && products.length > 0" (click)="addMission()"><strong i18n> add more missions</strong></mat-option>
+                        </mat-select>
+                        <div *ngIf="products && products.length == 0" class="alert-message">
+                                <mat-icon color="warn" class="alert-icon" fontIcon="warning"></mat-icon>
+                                <span i18n>No missions match your current currency.
+                                        <a (click)="navigateToSettings()">Change currency</a> or
+                                        <a (click)="addMission()">add more missions</a>.
+                                </span>
+                        </div>
+                </div>
+                <div fxFlex="20" fxLayoutAlign="start center">
+                        <input matInput [matDatepicker]="picker" [(ngModel)]="invoiceLine.date">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                </div>
+                <div fxFlex="5" class="center-content">
+                        <input matInput [(ngModel)]="invoiceLine.quantity">
+                </div>
+                <div fxFlex="5" class="center-content">
+                        <mat-select matInput [(ngModel)]="invoiceLine.unit">
+                                <mat-option *ngFor="let unit of units" [value]="unit">{{unit}}</mat-option>
+                        </mat-select>
+                </div>
+                <div fxFlex="10" class="center-content">
+                        <input matInput [(ngModel)]="invoiceLine.priceHT">
+                </div>
+                <div fxFlex="10" class="center-content">
+                        <input matInput [(ngModel)]="invoiceLine.tva">
+                </div>
+                <div fxFlex="10" class="center-content">
+                        <input matInput [ngModel]="invoiceLine.TTC">
+                </div>
+                <div fxFlex="10" class="center-content">
+                        <a (click)="onDelete(invoiceLine)" mat-flat-button color="secondary">
+                                <mat-icon class="mr-2">delete</mat-icon>
+                        </a>
+                </div>
+        </div>
+
+</div>

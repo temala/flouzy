@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+      - development
+
+stages:
+  # Stage 1: Build Front-End
+  - stage: Build_Front_End
+    displayName: "Build Front-End"
+    jobs:
+      - template: /azure-pipelines/azure-pipelines-front-build.yml  # Call the frontend build template
+
+  # Stage 2: Build Back-End
+  - stage: Build_Back_End
+    displayName: "Build Back-End"
+    jobs:
+      - template: /azure-pipelines/azure-pipelines-back-build.yml  # Call the backend build template
+
+  # Stage 3: Deploy
+  - stage: Deploy
+    dependsOn:
+      - Build_Back_End
+    condition: succeeded('Build_Back_End')
+    jobs:
+      - template: /azure-pipelines/azure-deploy.yml  # Call the deployment template

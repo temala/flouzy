@@ -1,0 +1,5 @@
+{
+        "xliffSync.baseFile": "messages.xlf",
+        "appService.defaultWebAppToDeploy": "/subscriptions/5630b831-8cbe-40a7-8387-21751f652d19/resourceGroups/flouzy/providers/Microsoft.Web/sites/flouzy-front-end",
+        "appService.deploySubpath": "dist"
+}

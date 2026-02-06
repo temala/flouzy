@@ -1,0 +1,13 @@
+<mat-toolbar color="accent">
+        <span i18n>Delete mission {{missionToDelete.name}}</span>
+      </mat-toolbar>
+      <div class="small-padding">
+        <h3 i18n>You are about to deleted a mission</h3>
+        <h4 i18n>Once the mission is delete we will not be able to restore it.</h4>
+        <h4 i18n>If the mission is used in invoices you will not be able to delete it</h4>
+
+      </div>
+      <mat-divider></mat-divider>
+      <div class="action-padding">
+        <button mat-button (click)="onDelete()">Ok</button>
+      </div>

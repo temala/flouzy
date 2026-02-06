@@ -1,0 +1,36 @@
+.mat-mdc-input-element {
+        width: 70%;
+        vertical-align: unset;
+}
+
+.center-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+}
+
+.alert-message {
+        display: flex;
+        align-items: center;
+        background-color: #fdecea;
+        border: 1px solid #f44336;
+        padding: 8px;
+        border-radius: 4px;
+        font-size: 14px;
+}
+
+.alert-icon {
+        margin-right: 10px;
+        width: 50px;
+        font-size: 24px;
+}
+
+.alert-message a {
+        color: #2196f3;
+        text-decoration: underline;
+        margin-left: 5px;
+}
+
+.alert-message a:hover {
+        text-decoration: none;
+}

@@ -1,0 +1,70 @@
+.m-20 {
+    margin: 20px;
+}
+
+.ml-16 {
+    margin-left: 16px;
+}
+
+.mt-20{
+    margin-top:20px;
+}
+
+.full-height {
+    min-height: calc(100vh - 128px);
+}
+h3{
+    margin-top:12px;
+    margin-bottom:12px;
+    font-weight: 500;
+    font-size: large;
+
+}
+mat-icon{
+    margin-right: 4px;
+}
+
+.content-body{
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-bottom: 32px;
+    margin-top: 16px;
+}
+
+.header{
+    margin-top: 32px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.detail-row mat-icon {
+  margin-right: 10px;
+  color: #3f51b5;
+}
+
+.detail-label {
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.company-logo {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  padding: 5px;
+}
+.spinner-container {
+  display: flex;
+  justify-content: center; 
+  align-items: center;    
+  vertical-align: center;  
+  height: 80vh;             
+  width: 100%;             
+}

@@ -1,0 +1,35 @@
+jobs:
+  - job: FrontEndBuild
+    displayName: "Build Front-End and Deloy to static web app"
+    pool:
+      vmImage: 'ubuntu-latest'
+
+    steps:
+      - task: NodeTool@0
+        inputs:
+          versionSpec: "18.x"
+        displayName: "Install Node.js"
+
+      - script: |
+          cd FrontUI
+          npm install -g @angular/cli
+          npm install
+        displayName: "Install dependencies"
+
+      - script: |
+          cd FrontUI
+          ng build --configuration production
+        displayName: "Build Angular App"
+
+      - task: AzureStaticWebApp@0      
+        displayName: 'Deploy Front-End to Azure Static Web App'
+        inputs:
+          azureSubscription: 'floozy_azure_account'  # Your Azure service connection
+          resourceGroupName: 'floozy-rg'
+          app_location: "FrontUI/dist/"
+          output_location: ''
+          api_location: ''
+          skip_app_build: true
+          skip_api_build: true       
+          verbose: true
+          azure_static_web_apps_api_token: 3cd44e3e4357f9f2b83d680bc20ecee23fd8a40b20b2e90c3a77a2e924596f7505-b085ab4d-644d-4bdc-beb4-fcb9f867e7ea00306310f2bcb503

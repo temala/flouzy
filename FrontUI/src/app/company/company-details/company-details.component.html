@@ -1,0 +1,83 @@
+<mat-card appearance="outlined" class="m-20 full-height">
+  <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="10">
+    <h1 *ngIf="company">{{company.companyName}}</h1>
+    <h1 i18n *ngIf="!company">Create My Company</h1>
+    <span class="spacer"></span>
+    <div *ngIf="company" fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="10">
+      <button (click)="onEdit()" mat-flat-button color="primary" class="action">
+        <mat-icon class="mr-2">edit</mat-icon>
+        <span i18n>Edit</span>
+      </button>
+      <button (click)="EditLogo()" mat-flat-button color="primary" class="action">
+        <mat-icon class="mr-2">cloud_upload</mat-icon>
+        <span *ngIf="company.logo==null||company!.logo!.length==0" i18n>Add Logo</span>
+        <span *ngIf="company.logo!=null&&company!.logo!.length>0" i18n>Change Logo</span>
+      </button>
+    </div>
+  </mat-toolbar>
+  <div *ngIf="!company" class="spinner-container">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  <mat-card-content *ngIf="company">
+    <div fxLayout="column" fxLayout.gt-sm="row" fxLayoutGap="20px">
+      <div class="content-body" fxFlex="70">
+        <h3 i18n>Company informations</h3>
+        <div class="detail-row" *ngIf="company.companyName">
+          <mat-icon>business</mat-icon>
+          <span class="detail-label" i18n>Company Name:</span>
+          <span class="detail-value">{{ company.companyName }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.siret">
+          <mat-icon>receipt</mat-icon>
+          <span class="detail-label" i18n>N° Siret:</span>
+          <span class="detail-value">{{ company.siret }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.tva">
+          <mat-icon>verified_user</mat-icon>
+          <span class="detail-label" i18n>N° TVA:</span>
+          <span class="detail-value">{{ company.tva }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.title">
+          <mat-icon>person</mat-icon>
+          <span class="detail-label" i18n>Contact Title:</span>
+          <span class="detail-value">{{ company.title }}</span>
+        </div>
+        <h3 i18n>Company address</h3>
+        <div class="detail-row" *ngIf="company.address">
+          <mat-icon>location_on</mat-icon>
+          <span class="detail-label" i18n>Address:</span>
+          <span class="detail-value">{{ company.address }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.postalCode">
+          <mat-icon>local_post_office</mat-icon>
+          <span class="detail-label" i18n>Postal Code:</span>
+          <span class="detail-value">{{ company.postalCode }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.town">
+          <mat-icon>location_city</mat-icon>
+          <span class="detail-label" i18n>Town:</span>
+          <span class="detail-value">{{ company.town }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.country">
+          <mat-icon>flag</mat-icon>
+          <span class="detail-label" i18n>Country:</span>
+          <span class="detail-value">{{ company.country }}</span>
+        </div>
+        <h3 i18n>Contact information</h3>
+        <div class="detail-row" *ngIf="company.telephone">
+          <mat-icon>phone</mat-icon>
+          <span class="detail-label" i18n>N° Tel:</span>
+          <span class="detail-value">{{ company.telephone }}</span>
+        </div>
+        <div class="detail-row" *ngIf="company.email">
+          <mat-icon>email</mat-icon>
+          <span class="detail-label" i18n>E-Mail:</span>
+          <span class="detail-value">{{ company.email }}</span>
+        </div>
+      </div>
+      <div fxFlex="30" fxLayout="column" fxLayoutAlign="center center" *ngIf="company.logo">
+        <img [src]="company.logo" alt="Company Logo" class="company-logo" />
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

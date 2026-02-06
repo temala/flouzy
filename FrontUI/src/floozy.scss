@@ -1,0 +1,46 @@
+// Import Angular Material's theming system
+@import '@angular/material/theming';
+
+// Create a primary palette using your custom primary color
+$primary: mat-palette($mat-deep-purple, 500, 300, 700);
+
+// Create a secondary palette using your custom secondary color
+$accent: mat-palette($mat-pink, A200, A100, A400);
+
+// Define your theme
+$custom-theme: mat-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent
+    )
+  )
+);
+
+@include angular-material-theme($custom-theme);
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  z-index: 1000;
+}
+
+.center-logo {
+  width: 846px !important;
+  height: auto;
+  display: block;
+}
